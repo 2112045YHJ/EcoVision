@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoVision 플랫폼 유스케이스 다이어그램</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true, 
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#e0f2fe',
+                primaryTextColor: '#1e3a8a',
+                primaryBorderColor: '#3b82f6',
+                lineColor: '#64748b',
+                secondaryColor: '#fef08a',
+                tertiaryColor: '#ffffff',
+                fontSize: '18px'
+            },
+            flowchart: { 
+                useMaxWidth: false,
+                htmlLabels: true, 
+                curve: 'basis',
+                rankSpacing: 120,
+                nodeSpacing: 80
+            }
+        });
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            background-color: #f1f5f9;
+            font-family: 'Pretendard', sans-serif;
+            padding: 2rem;
+            color: #0f172a;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .mermaid-wrapper {
+            display: flex;
+            justify-content: flex-start;
+            margin: 2rem 0;
+            padding: 2rem;
+            background-color: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            overflow-x: auto;
+        }
+        .mermaid {
+            min-width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+        th, td {
+            padding: 1rem 1.25rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: #334155;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        td code {
+            background-color: #eff6ff;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.85em;
+            color: #2563eb;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold mb-4 text-slate-800">🌿 EcoVision 유스케이스 다이어그램</h1>
+            <p class="text-lg text-slate-500">기능별로 서브그룹을 나누어 가독성을 크게 개선한 구조화 다이어그램입니다.</p>
+        </div>
+
+        <div class="mermaid-wrapper">
+            <div class="mermaid">
+flowchart LR
+    %% 액터
+    User(((👤 일반 사용자)))
+    Admin(((🛠️ 관리자)))
+
+    %% 시스템 경계
+    subgraph System ["☁️ EcoVision 플랫폼"]
+        direction TB
+
+        subgraph G1 ["📊 대시보드"]
+            direction TB
+            UC1(["대시보드 데이터 조회"])
+            UC2(["차트 임베드 링크 공유"])
+            UC2 -. "«extend»" .-> UC1
+        end
+
+        subgraph G2 ["💬 커뮤니티"]
+            direction TB
+            UC_Search(["게시글 검색"])
+            UC3(["게시글 조회"])
+            UC4(["게시글 작성"])
+            UC5(["동적 차트 첨부"])
+            UC6(["댓글 작성"])
+            
+            UC6 -. "«extend»" .-> UC3
+            UC5 -. "«extend»" .-> UC4
+        end
+
+        subgraph G3 ["🏆 마이페이지 & 랭킹"]
+            direction TB
+            UC7(["탄소 절감 랭킹 조회"])
+            UC9(["마이페이지 (프로필/활동)"])
+        end
+
+        subgraph G4 ["🔑 인증 (공통)"]
+            UC_Auth(["로그인 / 회원가입"])
+        end
+
+        subgraph G5 ["⚙️ 관리자 전용"]
+            direction TB
+            UC8(["공공데이터 CSV 적재"])
+            UC10(["사용자 및 게시물 관리"])
+        end
+
+        %% 인증 의존성
+        UC4 -. "«include»" .-> UC_Auth
+        UC6 -. "«include»" .-> UC_Auth
+        UC9 -. "«include»" .-> UC_Auth
+    end
+
+    %% 일반 사용자 관계
+    User === UC1
+    User === UC_Search
+    User === UC3
+    User === UC4
+    User === UC7
+    User === UC9
+
+    %% 관리자 관계 (오른쪽 배치)
+    UC1 === Admin
+    UC8 === Admin
+    UC10 === Admin
+
+    %% 노드 스타일링
+    classDef actor fill:#fef08a,stroke:#eab308,stroke-width:3px,color:#854d0e,font-weight:bold,font-size:20px;
+    classDef usecase fill:#e0f2fe,stroke:#3b82f6,stroke-width:2px,color:#1e3a8a,font-weight:600,font-size:18px;
+    classDef group fill:#ffffff,stroke:#94a3b8,stroke-width:2px,stroke-dasharray: 5 5,font-weight:bold,color:#475569,font-size:20px;
+    classDef system fill:#f8fafc,stroke:#cbd5e1,stroke-width:2px,font-weight:bold,font-size:24px;
+    
+    class User,Admin actor;
+    class UC1,UC2,UC3,UC_Search,UC4,UC5,UC6,UC7,UC8,UC9,UC10,UC_Auth usecase;
+    class G1,G2,G3,G4,G5 group;
+    class System system;
+            </div>
+        </div>
+
+        <h2 class="text-2xl font-bold text-slate-800 mt-12 mb-6 pb-2">유스케이스 설명 (Use Case Description)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 25%;">유스케이스 명</th>
+                    <th style="width: 50%;">설명</th>
+                    <th style="width: 25%;">관계</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>로그인 / 회원가입</strong></td>
+                    <td>시스템의 개인화 기능(작성, 마이페이지 등)을 사용하기 위해 인증을 수행합니다.</td>
+                    <td>게시글/댓글 작성, 마이페이지 기능에 포함(Include)</td>
+                </tr>
+                <tr>
+                    <td><strong>대시보드 데이터 조회 및 필터링</strong></td>
+                    <td>지역, 기간, 에너지 유형 등에 따라 탄소/에너지 데이터를 시각화된 차트로 확인합니다.</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td><strong>차트 임베드 링크 공유</strong></td>
+                    <td>대시보드에서 조회 중인 차트의 동적 링크를 복사하여 외부나 커뮤니티에 공유할 수 있습니다.</td>
+                    <td><code>대시보드 조회</code> 기능을 확장(Extend)</td>
+                </tr>
+                <tr>
+                    <td><strong>커뮤니티 게시글 조회</strong></td>
+                    <td>다른 사용자가 올린 게시글 및 데이터 차트를 열람합니다.</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td><strong>게시글 검색</strong></td>
+                    <td>특정 키워드나 조건으로 커뮤니티 게시글을 검색합니다.</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td><strong>게시글 작성</strong></td>
+                    <td>환경 보호 팁이나 데이터 분석 결과를 커뮤니티에 게시물로 등록합니다.</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td><strong>동적 차트 본문 첨부</strong></td>
+                    <td>복사한 임베드 링크를 게시글 본문에 붙여넣어 인터랙티브 차트를 첨부합니다.</td>
+                    <td><code>게시글 작성</code> 기능을 확장(Extend)</td>
+                </tr>
+                <tr>
+                    <td><strong>댓글 작성</strong></td>
+                    <td>게시글에 대한 의견이나 소통을 위해 댓글을 남깁니다.</td>
+                    <td><code>게시글 조회</code> 기능을 확장(Extend)</td>
+                </tr>
+                <tr>
+                    <td><strong>탄소 절감 랭킹 조회</strong></td>
+                    <td>지역별 혹은 사용자 개인별 탄소 절감 및 활동 포인트 랭킹을 확인합니다.</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td><strong>공공데이터(CSV) 수동 적재</strong></td>
+                    <td>관리자가 새로운 탄소 배출/절감 데이터를 수동으로 시스템에 업로드합니다.</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td><strong>마이페이지 프로필/활동 조회</strong></td>
+                    <td>내 누적 탄소 절감량, 활동 포인트, 작성한 게시글 내역을 확인합니다.</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td><strong>사용자 및 게시물 관리</strong></td>
+                    <td>관리자가 악성 유저 차단 및 부적절한 게시글/댓글을 관리합니다.</td>
+                    <td>-</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+spring:
+  # 메인 DB (MySQL)
+  datasource:
+    primary:
+      jdbc-url: jdbc:mysql://localhost:3306/ecovision?serverTimezone=Asia/Seoul&characterEncoding=UTF-8&useUnicode=true
+      username: root
+      password: 1111
+      driver-class-name: com.mysql.cj.jdbc.Driver
+  # 보조 DB (Oracle) - 로컬 테스트를 위해 임시 주석 처리
+  #  secondary:
+  #    jdbc-url: jdbc:oracle:thin:@localhost:1521:XE
+  #    username: c##ecovision
+  #    password: 1111
+  #    driver-class-name: oracle.jdbc.OracleDriver
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+jwt:
+  secret: local_secret_key_needs_to_be_long_enough_for_hs256
+
+openapi:
+  kepco-key: ${KEPCO_API_KEY:temp_kepco_key}
+  keco-key: ${KECO_API_KEY:temp_keco_key}

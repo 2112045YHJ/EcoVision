@@ -1,0 +1,16 @@
+---
+- name: Deploy EcoVision Platform
+  hosts: webservers
+  become: yes
+  tasks:
+    - name: Ensure Nginx is installed
+      apt:
+        name: nginx
+        state: present
+
+    - name: Copy Nginx configuration
+      copy:
+        src: files/ecovision.conf
+        dest: /etc/nginx/sites-available/ecovision.conf
+
+    # 추가적인 Git Pull, 프론트/백 빌드, 서비스 재시작 태스크들은 이곳에 작성합니다.

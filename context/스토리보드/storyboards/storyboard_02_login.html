@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Storyboard - EV-02</title>
+<style>
+    body { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; margin: 0; padding: 20px; background: #e9ecef; }
+    .storyboard-container { max-width: 1400px; margin: 0 auto; background: #fff; border: 2px solid #212529; display: flex; flex-direction: column; }
+    .header { display: flex; border-bottom: 2px solid #212529; }
+    .header-left { flex: 7; border-right: 2px solid #212529; display: flex; flex-direction: column; }
+    .header-right { flex: 3; display: flex; flex-direction: column; }
+    .header-row { display: flex; border-bottom: 1px solid #dee2e6; flex: 1; }
+    .header-row:last-child { border-bottom: none; }
+    .header-label { width: 120px; background: #f8f9fa; padding: 10px; font-weight: bold; border-right: 1px solid #dee2e6; text-align: center; display: flex; align-items: center; justify-content: center; }
+    .header-value { flex: 1; padding: 10px; display: flex; align-items: center; }
+    
+    .content { display: flex; flex: 1; min-height: 700px; }
+    .wireframe-area { flex: 7; padding: 40px; border-right: 2px solid #212529; position: relative; background: #f1f3f5; display: flex; justify-content: center; align-items: center; }
+    .description-area { flex: 3; display: flex; flex-direction: column; }
+    
+    .desc-header { background: #f8f9fa; padding: 15px; font-weight: bold; text-align: center; border-bottom: 1px solid #dee2e6; }
+    .desc-concept { padding: 20px; border-bottom: 2px solid #212529; background: #e3f2fd; font-size: 14px; line-height: 1.5; }
+    .desc-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0; }
+    .desc-table th, .desc-table td { border-bottom: 1px solid #dee2e6; padding: 15px; text-align: left; vertical-align: top; }
+    .desc-table th { width: 40px; text-align: center; border-right: 1px solid #dee2e6; background: #f8f9fa; font-weight: bold; }
+    
+    .wf-window { background: #fff; border: 2px solid #ced4da; border-radius: 4px; width: 100%; max-width: 800px; height: 100%; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden; display: flex; flex-direction: column; position: relative; }
+    .wf-browser-header { background: #e9ecef; height: 30px; border-bottom: 1px solid #ced4da; display: flex; align-items: center; padding: 0 10px; gap: 5px; }
+    .wf-dot { width: 10px; height: 10px; border-radius: 50%; background: #adb5bd; }
+    .wf-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; position: relative; }
+    
+    .marker { display: inline-flex; justify-content: center; align-items: center; width: 24px; height: 24px; background: #e03131; color: white; border-radius: 50%; font-weight: bold; font-size: 14px; position: absolute; z-index: 10; transform: translate(-50%, -50%); box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    
+    .ui-box { background: #e9ecef; border: 1px solid #ced4da; display: flex; justify-content: center; align-items: center; color: #495057; font-size: 14px; text-align: center; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="storyboard-container">
+    <div class="header">
+        <div class="header-left">
+            <div class="header-row">
+                <div class="header-label">Navigation</div>
+                <div class="header-value">EcoVision > 로그인</div>
+            </div>
+            <div class="header-row">
+                <div class="header-label">Title</div>
+                <div class="header-value" style="font-weight:bold; font-size: 18px;">화면 2: 로그인 및 회원가입</div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-row">
+                <div class="header-label">Page Code</div>
+                <div class="header-value">EV-02</div>
+            </div>
+            <div class="header-row">
+                <div class="header-label">Subject</div>
+                <div class="header-value">EcoVision 기획 SB</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="wireframe-area">
+            <div class="wf-window">
+                <div class="wf-browser-header">
+                    <div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div>
+                </div>
+                
+            <div class="wf-body" style="justify-content: center; align-items: center; background: #f8f9fa;">
+                <span class="marker" style="top: 150px; left: 180px;">1</span>
+                <div class="ui-box" style="width: 400px; height: 450px; background: #fff; flex-direction: column; padding: 40px; gap: 15px; box-shadow: 0 10px 15px rgba(0,0,0,0.1); border:none;">
+                    <h3 style="margin: 0 0 20px 0; font-size: 24px;">로그인</h3>
+                    <div class="ui-box" style="width: 100%; height: 50px; justify-content: flex-start; padding-left: 15px; border-radius: 4px; color: #adb5bd;">이메일 주소</div>
+                    <div class="ui-box" style="width: 100%; height: 50px; justify-content: flex-start; padding-left: 15px; border-radius: 4px; color: #adb5bd;">비밀번호</div>
+                    <div style="width: 100%; text-align: left; color: #e03131; font-size: 12px; display: none;">* 이메일 형식이 올바르지 않습니다.</div>
+                    
+                    <span class="marker" style="top: 280px; left: 180px;">2</span>
+                    <div class="ui-box" style="width: 100%; height: 50px; background: #4dabf7; color: white; margin-top: 10px; font-weight: bold; font-size: 16px; border-radius: 4px;">로그인</div>
+                    
+                    <div style="display: flex; align-items: center; width: 100%; margin: 15px 0;">
+                        <hr style="flex:1; border:0; border-top: 1px solid #eee;"><span style="padding: 0 10px; color:#adb5bd; font-size: 12px;">또는</span><hr style="flex:1; border:0; border-top: 1px solid #eee;">
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; width: 100%;">
+                        <div class="ui-box" style="flex: 1; height: 45px; background: #fee500; color: #3c1e1e; border: none; font-weight: bold; border-radius: 4px;">카카오 로그인</div>
+                        <div class="ui-box" style="flex: 1; height: 45px; background: #fff; border: 1px solid #ced4da; font-weight: bold; border-radius: 4px;">구글 로그인</div>
+                    </div>
+                    
+                    <span class="marker" style="top: 420px; left: 180px;">3</span>
+                    <div style="margin-top: 20px; font-size: 13px; color: #495057;">계정이 없으신가요? <span style="font-weight: bold; text-decoration: underline; cursor: pointer;">회원가입</span></div>
+                </div>
+            </div>
+        
+            </div>
+        </div>
+        <div class="description-area">
+            <div class="desc-header">Screen Description</div>
+            <div class="desc-concept">
+                <strong>Concept:</strong><br/>
+                커뮤니티 활동 및 개인화된 데이터 저장을 위한 사용자 인증 처리 화면.
+            </div>
+            <table class="desc-table">
+                <tr><th>1</th><td>이메일 / 비밀번호 입력 필드<br/>- 유효성 검사 실패 시 하단에 붉은색 경고 텍스트 즉각 표시 (React Hook Form 활용)</td></tr><tr><th>2</th><td>로그인 및 SNS 연동 버튼<br/>- 메인 로그인 및 소셜 Oauth2 로그인 지원 (Spring Security JWT 발급)</td></tr><tr><th>3</th><td>회원가입 링크<br/>- 미가입 사용자를 회원가입 페이지로 유도</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

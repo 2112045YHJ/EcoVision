@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Storyboard - EV-06</title>
+<style>
+    body { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; margin: 0; padding: 20px; background: #e9ecef; }
+    .storyboard-container { max-width: 1400px; margin: 0 auto; background: #fff; border: 2px solid #212529; display: flex; flex-direction: column; }
+    .header { display: flex; border-bottom: 2px solid #212529; }
+    .header-left { flex: 7; border-right: 2px solid #212529; display: flex; flex-direction: column; }
+    .header-right { flex: 3; display: flex; flex-direction: column; }
+    .header-row { display: flex; border-bottom: 1px solid #dee2e6; flex: 1; }
+    .header-row:last-child { border-bottom: none; }
+    .header-label { width: 120px; background: #f8f9fa; padding: 10px; font-weight: bold; border-right: 1px solid #dee2e6; text-align: center; display: flex; align-items: center; justify-content: center; }
+    .header-value { flex: 1; padding: 10px; display: flex; align-items: center; }
+    
+    .content { display: flex; flex: 1; min-height: 700px; }
+    .wireframe-area { flex: 7; padding: 40px; border-right: 2px solid #212529; position: relative; background: #f1f3f5; display: flex; justify-content: center; align-items: center; }
+    .description-area { flex: 3; display: flex; flex-direction: column; }
+    
+    .desc-header { background: #f8f9fa; padding: 15px; font-weight: bold; text-align: center; border-bottom: 1px solid #dee2e6; }
+    .desc-concept { padding: 20px; border-bottom: 2px solid #212529; background: #e3f2fd; font-size: 14px; line-height: 1.5; }
+    .desc-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0; }
+    .desc-table th, .desc-table td { border-bottom: 1px solid #dee2e6; padding: 15px; text-align: left; vertical-align: top; }
+    .desc-table th { width: 40px; text-align: center; border-right: 1px solid #dee2e6; background: #f8f9fa; font-weight: bold; }
+    
+    .wf-window { background: #fff; border: 2px solid #ced4da; border-radius: 4px; width: 100%; max-width: 800px; height: 100%; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden; display: flex; flex-direction: column; position: relative; }
+    .wf-browser-header { background: #e9ecef; height: 30px; border-bottom: 1px solid #ced4da; display: flex; align-items: center; padding: 0 10px; gap: 5px; }
+    .wf-dot { width: 10px; height: 10px; border-radius: 50%; background: #adb5bd; }
+    .wf-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; position: relative; }
+    
+    .marker { display: inline-flex; justify-content: center; align-items: center; width: 24px; height: 24px; background: #e03131; color: white; border-radius: 50%; font-weight: bold; font-size: 14px; position: absolute; z-index: 10; transform: translate(-50%, -50%); box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    
+    .ui-box { background: #e9ecef; border: 1px solid #ced4da; display: flex; justify-content: center; align-items: center; color: #495057; font-size: 14px; text-align: center; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="storyboard-container">
+    <div class="header">
+        <div class="header-left">
+            <div class="header-row">
+                <div class="header-label">Navigation</div>
+                <div class="header-value">EcoVision > 커뮤니티 > 글쓰기</div>
+            </div>
+            <div class="header-row">
+                <div class="header-label">Title</div>
+                <div class="header-value" style="font-weight:bold; font-size: 18px;">화면 6: 게시글 작성 에디터</div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-row">
+                <div class="header-label">Page Code</div>
+                <div class="header-value">EV-06</div>
+            </div>
+            <div class="header-row">
+                <div class="header-label">Subject</div>
+                <div class="header-value">EcoVision 기획 SB</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="wireframe-area">
+            <div class="wf-window">
+                <div class="wf-browser-header">
+                    <div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div>
+                </div>
+                
+            <div class="wf-body" style="background: #fff;">
+                <h2 style="margin: 0 0 20px 0;">게시글 작성</h2>
+                
+                <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                    <div class="ui-box" style="width: 200px; height: 50px; background:#fff; justify-content:space-between; padding: 0 15px; font-weight:bold; position: relative;">
+                        <span class="marker" style="top: 12px; left: 12px;">1</span>
+                        [데이터 분석] <span>▼</span>
+                    </div>
+                    <div class="ui-box" style="flex: 1; height: 50px; background:#fff; justify-content:flex-start; padding: 0 15px; color: #adb5bd;">제목을 입력하세요 (예: 23년 하반기 전력 분석)</div>
+                </div>
+                
+                <div style="display: flex; flex-direction: column; border: 1px solid #ced4da; border-radius: 4px; flex: 1;">
+                    <!-- Toolbar -->
+                    <div style="background: #f8f9fa; border-radius: 4px 4px 0 0; border-bottom: 1px solid #ced4da; padding: 15px; display: flex; gap: 20px; align-items: center; position: relative;">
+                        <span class="marker" style="top: 12px; left: 12px;">2</span>
+                        <div style="display: flex; gap: 10px; font-weight:bold;">
+                            <span style="cursor:pointer;">B</span> <span style="font-style:italic; cursor:pointer;">I</span> <span style="text-decoration:underline; cursor:pointer;">U</span>
+                        </div>
+                        <div style="width: 1px; height: 20px; background: #ced4da;"></div>
+                        <div style="display: flex; gap: 15px; font-size: 14px; color: #495057;">
+                            <span style="cursor:pointer;">단락 ▼</span> <span style="cursor:pointer;">글꼴 ▼</span>
+                        </div>
+                        <div style="width: 1px; height: 20px; background: #ced4da;"></div>
+                        <div style="display: flex; gap: 15px;">
+                            <span style="cursor:pointer;">🔗 링크</span> <span style="cursor:pointer;">📷 사진</span> <span style="cursor:pointer; color:#4dabf7; font-weight:bold;">📊 Eco 차트 첨부</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Editor Area -->
+                    <div style="background: #fff; flex: 1; padding: 30px; min-height: 250px; font-size: 16px; line-height: 1.6; position: relative; border-radius: 0 0 4px 4px;">
+                        <span class="marker" style="top: 12px; left: 12px;">3</span>
+                        <p>안녕하세요, 이번 달 전력 사용량 데이터를 공유합니다.</p>
+                        <p>아래 차트는 대시보드에서 복사해 온 URL 입니다. 프리뷰에서 차트로 변환되는지 확인해보세요!</p>
+                        <p><br/></p>
+                        <p style="color: #4dabf7; text-decoration: underline;">https://ecovision.com/embed/chart?region=seoul&type=power</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 30px;">
+                    <div class="ui-box" style="width: 120px; height: 50px; background:#f8f9fa; font-weight:bold; position: relative;">
+                        <span class="marker" style="top: 12px; left: 12px;">4</span>
+                        임시저장
+                    </div>
+                    <div class="ui-box" style="width: 120px; height: 50px; background:#495057; color:white; font-weight:bold;">프리뷰 보기</div>
+                    <div class="ui-box" style="width: 120px; height: 50px; background:#4dabf7; color:white; font-weight:bold; border:none;">등록하기</div>
+                </div>
+            </div>
+        
+            </div>
+        </div>
+        <div class="description-area">
+            <div class="desc-header">Screen Description</div>
+            <div class="desc-concept">
+                <strong>Concept:</strong><br/>
+                React Quill 위지윅 에디터를 통해 서식이 있는 텍스트와 동적 차트 URL을 입력받는 작성 화면.
+            </div>
+            <table class="desc-table">
+                <tr><th>1</th><td>제목 및 카테고리<br/>- 게시글의 성격과 제목을 결정하는 필수 메타데이터 입력 필드</td></tr><tr><th>2</th><td>리치 텍스트 툴바<br/>- React Quill 기반의 서식 도구. 'Eco 차트 첨부' 툴팁을 통해 URL 붙여넣기 가이드 제공</td></tr><tr><th>3</th><td>본문 에디터 영역<br/>- 사용자가 텍스트를 작성하고, 클립보드에 복사해둔 'EcoVision 차트 URL'을 붙여넣는 메인 영역</td></tr><tr><th>4</th><td>액션 버튼<br/>- 작성 중인 글을 임시저장하거나, [프리뷰 보기]를 눌러 차트가 정상적으로 렌더링되는지 확인</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

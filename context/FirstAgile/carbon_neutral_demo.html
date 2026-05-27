@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoVision - 탄소중립 데이터 시각화 & 커뮤니티</title>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-green: #10b981;
+            --primary-blue: #3b82f6;
+            --bg-color: #f8fafc;
+            --surface-color: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--surface-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-blue);
+        }
+
+        /* View Management */
+        .view {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .view.active {
+            display: flex;
+            flex-direction: column;
+            opacity: 1;
+        }
+
+        /* Dashboard View */
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+            height: calc(100vh - 120px);
+        }
+
+        .filter-panel {
+            background: var(--surface-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .filter-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .filter-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            outline: none;
+            color: var(--text-main);
+            background: var(--bg-color);
+        }
+
+        .chart-panel {
+            background: var(--surface-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2563eb;
+        }
+
+        .btn-success {
+            background-color: var(--primary-green);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #059669;
+        }
+
+        .chart-container {
+            flex: 1;
+            position: relative;
+            min-height: 400px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+            opacity: 0;
+            transition: opacity 0.3s;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--surface-color);
+            padding: 2rem;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(20px);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .embed-input-wrapper {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .embed-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-color);
+            color: var(--text-muted);
+            font-family: monospace;
+            font-size: 0.875rem;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--text-main);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 100;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Write View */
+        .editor-container {
+            background: var(--surface-color);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .input-title {
+            width: 100%;
+            font-size: 1.5rem;
+            font-weight: 600;
+            padding: 1rem 0;
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+            outline: none;
+            color: var(--text-main);
+        }
+
+        .input-body {
+            width: 100%;
+            min-height: 300px;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            resize: vertical;
+            font-size: 1rem;
+            line-height: 1.6;
+            outline: none;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.2s;
+        }
+
+        .input-body:focus {
+            border-color: var(--primary-blue);
+        }
+
+        /* Chart Preview in Editor */
+        .chart-preview-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            background: var(--bg-color);
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .editor-footer {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Post List View */
+        .post-list-container {
+            background: var(--surface-color);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .post-card {
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--bg-color);
+        }
+
+        .post-card:hover {
+            border-color: var(--primary-blue);
+            box-shadow: var(--shadow-sm);
+            transform: translateY(-2px);
+        }
+
+        .post-card-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .post-card-preview {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Post View */
+        .post-container {
+            background: var(--surface-color);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            padding: 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .post-header {
+            margin-bottom: 2rem;
+        }
+
+        .post-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .post-meta {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .post-body {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--text-main);
+            margin-bottom: 3rem;
+        }
+
+        .post-embed {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--surface-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        .comments-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .comment {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .comment-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-green);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .comment-content {
+            flex: 1;
+            background: var(--bg-color);
+            padding: 1rem;
+            border-radius: 0 12px 12px 12px;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .hint-text {
+            display: block;
+            color: var(--primary-blue);
+            font-size: 0.85rem;
+            margin-top: -1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Ranking View */
+        .ranking-container {
+            background: var(--surface-color);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .ranking-list {
+            list-style: none;
+        }
+        .ranking-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .ranking-item:last-child { border-bottom: none; }
+        .rank-number { font-size: 1.2rem; font-weight: bold; width: 40px; color: var(--primary-blue); }
+        .rank-info { flex: 1; display: flex; align-items: center; gap: 1rem; }
+        .rank-score { font-weight: bold; color: var(--primary-green); }
+
+        /* Upload View */
+        .upload-container {
+            background: var(--surface-color);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            padding: 3rem;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .upload-dropzone {
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 3rem 1rem;
+            margin-bottom: 1.5rem;
+            background: var(--bg-color);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .upload-dropzone:hover {
+            border-color: var(--primary-blue);
+            background: #eff6ff;
+        }
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        /* MyPage View */
+        .mypage-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .mypage-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--primary-green);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .stat-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: var(--surface-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo" onclick="switchView('dashboard-view')">
+            <i class="fa-solid fa-leaf"></i> EcoVision
+        </div>
+        <div class="nav-links">
+            <a onclick="switchView('dashboard-view')" id="nav-dashboard" class="active">대시보드</a>
+            <a onclick="switchView('ranking-view')" id="nav-ranking">랭킹</a>
+            <a onclick="switchView('post-list-view')" id="nav-post-list">게시글 보기</a>
+            <a onclick="switchView('write-view')" id="nav-write">게시글 쓰러 가기</a>
+            <a onclick="switchView('upload-view')" id="nav-upload">데이터 업로드</a>
+            <a onclick="switchView('mypage-view')" id="nav-mypage"><i class="fa-solid fa-user-circle"></i> 마이페이지</a>
+        </div>
+    </nav>
+
+    <!-- View 1: Dashboard View -->
+    <main id="dashboard-view" class="view active">
+        <div class="dashboard-layout">
+            <aside class="filter-panel">
+                <h3 style="margin-bottom: 1.5rem;"><i class="fa-solid fa-filter"></i> 데이터 필터</h3>
+                <div class="filter-group">
+                    <label>지역 선택</label>
+                    <select class="filter-select">
+                        <option>부산광역시</option>
+                        <option>서울특별시</option>
+                        <option>제주특별자치도</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>기간 선택</label>
+                    <select class="filter-select">
+                        <option>2025년 하반기</option>
+                        <option>2025년 상반기</option>
+                        <option>2024년 전체</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>에너지 유형</label>
+                    <select class="filter-select">
+                        <option>전력 사용량</option>
+                        <option>도시가스 사용량</option>
+                        <option>신재생에너지 발전량</option>
+                    </select>
+                </div>
+            </aside>
+
+            <section class="chart-panel">
+                <div class="chart-header">
+                    <div>
+                        <h2 style="margin-bottom: 0.5rem;">부산광역시 전력 사용량 추이</h2>
+                        <p style="color: var(--text-muted); font-size: 0.875rem;">단위: 천 kWh (2025 H2)</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openShareModal()">
+                        <i class="fa-solid fa-share-nodes"></i> 차트 공유하기
+                    </button>
+                </div>
+                <div class="chart-container">
+                    <canvas id="dashboardChart"></canvas>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- View 2: Share Modal -->
+    <div id="share-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-link"></i> 차트 임베드 공유</h3>
+                <button class="modal-close" onclick="closeShareModal()">&times;</button>
+            </div>
+            <p style="margin-bottom: 1rem; color: var(--text-muted);">아래 링크를 커뮤니티 게시글에 붙여넣으면 차트가 동적으로 삽입됩니다.</p>
+            <div class="embed-input-wrapper">
+                <input type="text" id="embedUrl" class="embed-input" value="https://ecovision.com/embed/a1b2c3d4" readonly>
+                <button class="btn btn-success" onclick="copyEmbedLink()">
+                    <i class="fa-regular fa-copy"></i> 복사하기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View 3 & 4: Write Editor with Preview -->
+    <main id="write-view" class="view">
+        <div class="editor-container">
+            <h2 style="margin-bottom: 2rem;">새 게시글 작성</h2>
+            <input type="text" class="input-title" id="postTitle" placeholder="제목을 입력하세요 (예: 부산시 전력 소비량 분석 공유합니다)" value="부산시 하반기 전력 사용량 분석해봤습니다">
+            
+            <span class="hint-text"><i class="fa-solid fa-circle-info"></i> 대시보드에서 복사한 임베드 링크를 본문에 붙여넣어 보세요.</span>
+            <textarea class="input-body" id="postBody" placeholder="내용을 입력하세요. 복사한 차트 링크를 붙여넣으면 자동으로 차트가 첨부됩니다."></textarea>
+            
+            <!-- View 4: Chart Preview State -->
+            <div id="chart-preview-container" class="chart-preview-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <span style="font-weight: 600; color: var(--primary-green);"><i class="fa-solid fa-chart-line"></i> 동적 차트 첨부됨</span>
+                    <button class="btn" style="padding: 0.25rem 0.5rem; background: #fee2e2; color: #ef4444;" onclick="removePreview()">삭제</button>
+                </div>
+                <div style="height: 300px; position: relative;">
+                    <canvas id="previewChart"></canvas>
+                </div>
+            </div>
+
+            <div class="editor-footer">
+                <button class="btn btn-success" onclick="submitPost()">
+                    <i class="fa-solid fa-paper-plane"></i> 등록하기
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- View: Post List View -->
+    <main id="post-list-view" class="view">
+        <div class="post-list-container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2>커뮤니티 게시글</h2>
+                <button class="btn btn-primary" onclick="switchView('write-view')">
+                    <i class="fa-solid fa-pen"></i> 새 글 쓰기
+                </button>
+            </div>
+
+            <div class="post-card" onclick="viewDummyPost('post1')">
+                <h3 class="post-card-title">부산시 하반기 전력 사용량 분석해봤습니다</h3>
+                <p class="post-card-preview">이번 달 데이터가 지난 달보다 확실히 개선된 모습을 보입니다. 아래 차트를 참고해주세요!</p>
+                <div class="post-meta">
+                    <span><i class="fa-solid fa-user"></i> 에코시민</span>
+                    <span><i class="fa-regular fa-clock"></i> 방금 전</span>
+                    <span><i class="fa-regular fa-comment"></i> 2</span>
+                </div>
+            </div>
+
+            <div class="post-card" onclick="viewDummyPost('post2')">
+                <h3 class="post-card-title">제주도 신재생에너지 발전량 역대 최고치 달성!</h3>
+                <p class="post-card-preview">풍력과 태양광 발전 비율이 눈에 띄게 증가했네요. 이번 달 데이터를 보면 확실히 탈탄소화가 가속화되고 있습니다.</p>
+                <div class="post-meta">
+                    <span><i class="fa-solid fa-user"></i> 제주도민</span>
+                    <span><i class="fa-regular fa-clock"></i> 2시간 전</span>
+                    <span><i class="fa-regular fa-comment"></i> 5</span>
+                </div>
+            </div>
+
+            <div class="post-card" onclick="viewDummyPost('post3')">
+                <h3 class="post-card-title">서울시 상반기 도시가스 절감 팁 3가지 공유합니다</h3>
+                <p class="post-card-preview">가스비도 줄이고 환경도 보호하는 소소한 팁들 정리해봤습니다. 첫째, 보일러 외출 모드 활용하기...</p>
+                <div class="post-meta">
+                    <span><i class="fa-solid fa-user"></i> 서울러</span>
+                    <span><i class="fa-regular fa-clock"></i> 1일 전</span>
+                    <span><i class="fa-regular fa-comment"></i> 12</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- View 5: Post View -->
+    <main id="post-view" class="view">
+        <div class="post-container">
+            <button class="btn" style="margin-bottom: 1.5rem; background: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-muted);" onclick="switchView('post-list-view')">
+                <i class="fa-solid fa-arrow-left"></i> 목록으로
+            </button>
+            <div class="post-header">
+                <h1 class="post-title" id="viewPostTitle">부산시 하반기 전력 사용량 분석해봤습니다</h1>
+                <div class="post-meta">
+                    <span><i class="fa-solid fa-user"></i> 에코시민</span>
+                    <span><i class="fa-regular fa-clock"></i> 방금 전</span>
+                    <span><i class="fa-regular fa-eye"></i> 1</span>
+                </div>
+            </div>
+            
+            <div class="post-body" id="viewPostBody">
+                <!-- Text content will be injected here -->
+            </div>
+
+            <div class="post-embed">
+                <h3 style="margin-bottom: 1rem; font-size: 1.1rem;"><i class="fa-solid fa-chart-simple"></i> 첨부된 차트 데이터 (인터랙티브)</h3>
+                <div style="height: 400px; position: relative;">
+                    <canvas id="postChart"></canvas>
+                </div>
+            </div>
+
+            <div class="comments-section">
+                <h3 style="margin-bottom: 1.5rem;">댓글 (2)</h3>
+                <div class="comment">
+                    <div class="comment-avatar">그</div>
+                    <div class="comment-content">
+                        <div class="comment-author">그린러버</div>
+                        <p>우와, 차트가 이미지로 들어간게 아니라 마우스 올리니까 데이터가 보이네요! 신기합니다.</p>
+                    </div>
+                </div>
+                <div class="comment">
+                    <div class="comment-avatar" style="background: var(--primary-blue);">탄</div>
+                    <div class="comment-content">
+                        <div class="comment-author">탄소발자국제로</div>
+                        <p>11월에 전력 사용량이 많이 줄어든 원인이 뭘까요? 흥미로운 데이터 감사합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- View: Ranking View -->
+    <main id="ranking-view" class="view">
+        <div class="ranking-container">
+            <h2 style="margin-bottom: 2rem; text-align: center;"><i class="fa-solid fa-trophy" style="color: #fbbf24;"></i> 이달의 탄소 절감 랭킹</h2>
+            
+            <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                <button class="btn btn-primary" style="flex: 1; justify-content: center;">개인별 랭킹</button>
+                <button class="btn" style="flex: 1; justify-content: center; background: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-main);">지역별 랭킹</button>
+            </div>
+
+            <ul class="ranking-list">
+                <li class="ranking-item">
+                    <div class="rank-info">
+                        <span class="rank-number">1</span>
+                        <div class="comment-avatar" style="background: #fbbf24;">에</div>
+                        <div>
+                            <div style="font-weight: 600;">에코시민</div>
+                            <div style="font-size: 0.875rem; color: var(--text-muted);">부산광역시</div>
+                        </div>
+                    </div>
+                    <div class="rank-score">1,250 pt</div>
+                </li>
+                <li class="ranking-item">
+                    <div class="rank-info">
+                        <span class="rank-number">2</span>
+                        <div class="comment-avatar" style="background: var(--primary-blue);">그</div>
+                        <div>
+                            <div style="font-weight: 600;">그린러버</div>
+                            <div style="font-size: 0.875rem; color: var(--text-muted);">서울특별시</div>
+                        </div>
+                    </div>
+                    <div class="rank-score">1,120 pt</div>
+                </li>
+                <li class="ranking-item">
+                    <div class="rank-info">
+                        <span class="rank-number">3</span>
+                        <div class="comment-avatar" style="background: #8b5cf6;">제</div>
+                        <div>
+                            <div style="font-weight: 600;">제주도민</div>
+                            <div style="font-size: 0.875rem; color: var(--text-muted);">제주특별자치도</div>
+                        </div>
+                    </div>
+                    <div class="rank-score">980 pt</div>
+                </li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- View: Data Upload View -->
+    <main id="upload-view" class="view">
+        <div class="upload-container">
+            <h2 style="margin-bottom: 1rem;">새로운 데이터 업로드</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">CSV 또는 Excel 파일을 업로드하여 대시보드에 연동하세요.</p>
+            
+            <div class="upload-dropzone" onclick="document.getElementById('fileInput').click()">
+                <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                <h3 style="margin-bottom: 0.5rem;">파일을 여기로 드래그하거나 클릭하세요</h3>
+                <p style="color: var(--text-muted); font-size: 0.875rem;">최대 50MB, .csv, .xlsx 지원</p>
+                <input type="file" id="fileInput" style="display: none;" accept=".csv, .xlsx" onchange="simulateUpload(this)">
+            </div>
+            
+            <div id="uploadProgress" style="display: none; margin-bottom: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.875rem;">
+                    <span id="uploadFileName">data.csv</span>
+                    <span id="uploadPercent" style="color: var(--primary-green); font-weight: bold;">0%</span>
+                </div>
+                <div style="width: 100%; height: 8px; background: var(--border-color); border-radius: 4px; overflow: hidden;">
+                    <div id="progressBar" style="height: 100%; width: 0%; background: var(--primary-green); transition: width 0.3s;"></div>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="document.getElementById('fileInput').click()">
+                파일 선택하기
+            </button>
+        </div>
+    </main>
+
+    <!-- View: MyPage View -->
+    <main id="mypage-view" class="view">
+        <div class="post-container" style="max-width: 900px;">
+            <div class="mypage-header">
+                <div class="mypage-avatar">에</div>
+                <div>
+                    <h2 style="margin-bottom: 0.25rem;">에코시민</h2>
+                    <p style="color: var(--text-muted);"><i class="fa-solid fa-medal" style="color: #fbbf24;"></i> LV.5 환경 지킴이 | 부산광역시</p>
+                </div>
+                <button class="btn" style="margin-left: auto; background: var(--bg-color); border: 1px solid var(--border-color);">
+                    프로필 수정
+                </button>
+            </div>
+
+            <div class="stat-cards">
+                <div class="stat-card">
+                    <p style="color: var(--text-muted); font-weight: 600;">내가 아낀 탄소량</p>
+                    <div class="stat-value">12.5 <span style="font-size: 1rem; color: var(--text-main);">kg</span></div>
+                    <p style="font-size: 0.875rem; color: var(--primary-green);"><i class="fa-solid fa-arrow-up"></i> 지난달 대비 2% 증가</p>
+                </div>
+                <div class="stat-card">
+                    <p style="color: var(--text-muted); font-weight: 600;">활동 포인트</p>
+                    <div class="stat-value">1,250 <span style="font-size: 1rem; color: var(--text-main);">pt</span></div>
+                    <p style="font-size: 0.875rem; color: var(--text-muted);">상위 5% 랭커</p>
+                </div>
+                <div class="stat-card">
+                    <p style="color: var(--text-muted); font-weight: 600;">작성한 게시글</p>
+                    <div class="stat-value">8 <span style="font-size: 1rem; color: var(--text-main);">개</span></div>
+                    <p style="font-size: 0.875rem; color: var(--text-muted);">받은 좋아요 34개</p>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 1.5rem;">최근 나의 활동</h3>
+            <div class="post-card" onclick="viewDummyPost('post1')">
+                <h3 class="post-card-title">부산시 하반기 전력 사용량 분석해봤습니다</h3>
+                <p class="post-card-preview">이번 달 데이터가 지난 달보다 확실히 개선된 모습을 보입니다. 아래 차트를 참고해주세요!</p>
+                <div class="post-meta">
+                    <span><i class="fa-regular fa-clock"></i> 방금 전</span>
+                    <span><i class="fa-regular fa-comment"></i> 2</span>
+                </div>
+            </div>
+            <div class="post-card">
+                <h3 class="post-card-title">우리 동네 분리수거장 위치 공유해요</h3>
+                <p class="post-card-preview">새로 생긴 재활용 센터 위치 지도에 찍어봤습니다. 참고하세요~</p>
+                <div class="post-meta">
+                    <span><i class="fa-regular fa-clock"></i> 3일 전</span>
+                    <span><i class="fa-regular fa-comment"></i> 8</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-check-circle" style="color: var(--primary-green);"></i>
+        <span id="toast-message">클립보드에 복사되었습니다.</span>
+    </div>
+
+    <script>
+        // --- Shared Data for Charts ---
+        const chartData = {
+            labels: ['7월', '8월', '9월', '10월', '11월', '12월'],
+            datasets: [
+                {
+                    label: '실제 전력 사용량 (천 kWh)',
+                    data: [1420, 1850, 1500, 1200, 1050, 1380],
+                    borderColor: '#10b981', // Green
+                    backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                    type: 'line',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 3,
+                    pointBackgroundColor: '#ffffff',
+                    pointBorderColor: '#10b981',
+                    pointBorderWidth: 2,
+                    pointRadius: 4,
+                },
+                {
+                    label: '목표 상한선',
+                    data: [1500, 1500, 1400, 1300, 1200, 1300],
+                    backgroundColor: 'rgba(59, 130, 246, 0.8)', // Blue
+                    type: 'bar',
+                    borderRadius: 4,
+                    barPercentage: 0.6
+                }
+            ]
+        };
+
+        const chartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                mode: 'index',
+                intersect: false,
+            },
+            plugins: {
+                tooltip: {
+                    backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                    titleFont: { size: 14, family: 'Inter' },
+                    bodyFont: { size: 13, family: 'Inter' },
+                    padding: 12,
+                    cornerRadius: 8,
+                    usePointStyle: true,
+                },
+                legend: {
+                    position: 'top',
+                    labels: { font: { family: 'Inter' }, usePointStyle: true }
+                }
+            },
+            scales: {
+                y: { beginAtZero: true, grid: { color: '#e2e8f0' } },
+                x: { grid: { display: false } }
+            }
+        };
+
+        let activeCharts = {};
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderChart('dashboardChart');
+            setupTextareaListener();
+        });
+
+        function renderChart(canvasId) {
+            const ctx = document.getElementById(canvasId).getContext('2d');
+            if(activeCharts[canvasId]) {
+                activeCharts[canvasId].destroy();
+            }
+            activeCharts[canvasId] = new Chart(ctx, {
+                type: 'bar', // Mixed chart uses base type and overrides in datasets
+                data: JSON.parse(JSON.stringify(chartData)), // Deep copy to avoid reference issues
+                options: chartOptions
+            });
+        }
+
+        // --- View Navigation ---
+        function switchView(viewId) {
+            // Hide all views
+            document.querySelectorAll('.view').forEach(el => {
+                el.classList.remove('active');
+                setTimeout(() => { if(!el.classList.contains('active')) el.style.display = 'none'; }, 400);
+            });
+            
+            // Show target view
+            const targetView = document.getElementById(viewId);
+            targetView.style.display = 'flex';
+            setTimeout(() => { targetView.classList.add('active'); }, 10);
+
+            // Update Nav links
+            document.querySelectorAll('.nav-links a').forEach(el => el.classList.remove('active'));
+            if(viewId === 'dashboard-view') document.getElementById('nav-dashboard').classList.add('active');
+            if(viewId === 'ranking-view') document.getElementById('nav-ranking').classList.add('active');
+            if(viewId === 'post-list-view') document.getElementById('nav-post-list').classList.add('active');
+            if(viewId === 'write-view') document.getElementById('nav-write').classList.add('active');
+            if(viewId === 'upload-view') document.getElementById('nav-upload').classList.add('active');
+            if(viewId === 'mypage-view') document.getElementById('nav-mypage').classList.add('active');
+        }
+
+        // --- Modal & Toast Interactions ---
+        function openShareModal() {
+            const modal = document.getElementById('share-modal');
+            modal.style.display = 'flex';
+            setTimeout(() => { modal.classList.add('active'); }, 10);
+        }
+
+        function closeShareModal() {
+            const modal = document.getElementById('share-modal');
+            modal.classList.remove('active');
+            setTimeout(() => { modal.style.display = 'none'; }, 300);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        }
+
+        function copyEmbedLink() {
+            const input = document.getElementById('embedUrl');
+            input.select();
+            input.setSelectionRange(0, 99999); // For mobile devices
+            navigator.clipboard.writeText(input.value).then(() => {
+                showToast("차트 임베드 링크가 클립보드에 복사되었습니다.");
+                setTimeout(() => {
+                    closeShareModal();
+                    // Simulate guiding user to write view after copying
+                    setTimeout(() => switchView('write-view'), 400);
+                }, 1500);
+            });
+        }
+
+        // --- Editor Interactions (View 3 -> View 4) ---
+        const EMBED_URL = "https://ecovision.com/embed/a1b2c3d4";
+        let isChartEmbedded = false;
+
+        function setupTextareaListener() {
+            const textarea = document.getElementById('postBody');
+            textarea.addEventListener('input', function(e) {
+                if (e.target.value.includes(EMBED_URL) && !isChartEmbedded) {
+                    // Trigger View 4 transition
+                    showChartPreview();
+                    
+                    // Remove the raw URL from text to make it clean
+                    e.target.value = e.target.value.replace(EMBED_URL, '').trim();
+                    if(e.target.value === "") {
+                        e.target.value = "이번 달 데이터가 지난 달보다 확실히 개선된 모습을 보입니다. 아래 차트를 참고해주세요!";
+                    }
+                    
+                    showToast("동적 차트가 에디터에 삽입되었습니다.");
+                }
+            });
+        }
+
+        function showChartPreview() {
+            isChartEmbedded = true;
+            document.getElementById('chart-preview-container').style.display = 'block';
+            renderChart('previewChart');
+        }
+
+        function removePreview() {
+            isChartEmbedded = false;
+            document.getElementById('chart-preview-container').style.display = 'none';
+        }
+
+        // --- Post Submission (View 4 -> View 5) ---
+        function submitPost() {
+            const title = document.getElementById('postTitle').value;
+            const body = document.getElementById('postBody').value;
+            
+            if(!title.trim()) {
+                alert("제목을 입력해주세요.");
+                return;
+            }
+
+            // Populate Post View
+            document.getElementById('viewPostTitle').innerText = title;
+            document.getElementById('viewPostBody').innerHTML = body.replace(/\n/g, '<br>');
+            
+            const embedContainer = document.querySelector('.post-embed');
+            if (isChartEmbedded) {
+                embedContainer.style.display = 'block';
+                renderChart('postChart'); // Render interactive chart in post
+            } else {
+                embedContainer.style.display = 'none';
+            }
+
+            switchView('post-view');
+            showToast("게시글이 성공적으로 등록되었습니다.");
+        }
+
+        // --- Dummy Post Viewer ---
+        function viewDummyPost(postId) {
+            const embedContainer = document.querySelector('.post-embed');
+            if (postId === 'post1') {
+                document.getElementById('viewPostTitle').innerText = "부산시 하반기 전력 사용량 분석해봤습니다";
+                document.getElementById('viewPostBody').innerHTML = "이번 달 데이터가 지난 달보다 확실히 개선된 모습을 보입니다. 아래 차트를 참고해주세요!<br><br>우리가 함께 노력하면 충분히 탄소 배출을 줄일 수 있습니다.";
+                embedContainer.style.display = 'block';
+                renderChart('postChart');
+            } else if (postId === 'post2') {
+                document.getElementById('viewPostTitle').innerText = "제주도 신재생에너지 발전량 역대 최고치 달성!";
+                document.getElementById('viewPostBody').innerHTML = "풍력과 태양광 발전 비율이 눈에 띄게 증가했네요. 이번 달 데이터를 보면 확실히 탈탄소화가 가속화되고 있습니다.<br>제주도의 노력이 빛을 발하고 있네요!";
+                embedContainer.style.display = 'none'; // No chart for this dummy post
+            } else {
+                document.getElementById('viewPostTitle').innerText = "서울시 상반기 도시가스 절감 팁 3가지 공유합니다";
+                document.getElementById('viewPostBody').innerHTML = "가스비도 줄이고 환경도 보호하는 소소한 팁들 정리해봤습니다.<br><br>첫째, 보일러 외출 모드 활용하기...<br>둘째, 실내 온도 20도 유지하기...<br>셋째, 단열 뽁뽁이 붙이기!";
+                embedContainer.style.display = 'none';
+            }
+            switchView('post-view');
+        }
+
+        // --- File Upload Simulation ---
+        function simulateUpload(input) {
+            if(!input.files || input.files.length === 0) return;
+            
+            const file = input.files[0];
+            const progressDiv = document.getElementById('uploadProgress');
+            const progressBar = document.getElementById('progressBar');
+            const percentText = document.getElementById('uploadPercent');
+            
+            document.getElementById('uploadFileName').innerText = file.name;
+            progressDiv.style.display = 'block';
+            progressBar.style.width = '0%';
+            percentText.innerText = '0%';
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 20) + 10;
+                if(progress > 100) progress = 100;
+                
+                progressBar.style.width = progress + '%';
+                percentText.innerText = progress + '%';
+                
+                if(progress === 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        showToast("데이터 파일이 성공적으로 업로드되었습니다.");
+                        progressDiv.style.display = 'none';
+                        input.value = ''; // Reset input
+                    }, 500);
+                }
+            }, 300);
+        }
+    </script>
+</body>
+</html>

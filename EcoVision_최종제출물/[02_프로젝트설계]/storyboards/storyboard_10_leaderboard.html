@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Storyboard - EV-10</title>
+<style>
+    body { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; margin: 0; padding: 20px; background: #e9ecef; }
+    .storyboard-container { max-width: 1400px; margin: 0 auto; background: #fff; border: 2px solid #212529; display: flex; flex-direction: column; }
+    .header { display: flex; border-bottom: 2px solid #212529; }
+    .header-left { flex: 7; border-right: 2px solid #212529; display: flex; flex-direction: column; }
+    .header-right { flex: 3; display: flex; flex-direction: column; }
+    .header-row { display: flex; border-bottom: 1px solid #dee2e6; flex: 1; }
+    .header-row:last-child { border-bottom: none; }
+    .header-label { width: 120px; background: #f8f9fa; padding: 10px; font-weight: bold; border-right: 1px solid #dee2e6; text-align: center; display: flex; align-items: center; justify-content: center; }
+    .header-value { flex: 1; padding: 10px; display: flex; align-items: center; }
+    
+    .content { display: flex; flex: 1; min-height: 700px; }
+    .wireframe-area { flex: 7; padding: 40px; border-right: 2px solid #212529; position: relative; background: #f1f3f5; display: flex; justify-content: center; align-items: center; }
+    .description-area { flex: 3; display: flex; flex-direction: column; }
+    
+    .desc-header { background: #f8f9fa; padding: 15px; font-weight: bold; text-align: center; border-bottom: 1px solid #dee2e6; }
+    .desc-concept { padding: 20px; border-bottom: 2px solid #212529; background: #e3f2fd; font-size: 14px; line-height: 1.5; }
+    .desc-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0; }
+    .desc-table th, .desc-table td { border-bottom: 1px solid #dee2e6; padding: 15px; text-align: left; vertical-align: top; }
+    .desc-table th { width: 40px; text-align: center; border-right: 1px solid #dee2e6; background: #f8f9fa; font-weight: bold; }
+    
+    .wf-window { background: #fff; border: 2px solid #ced4da; border-radius: 4px; width: 100%; max-width: 800px; height: 100%; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden; display: flex; flex-direction: column; position: relative; }
+    .wf-browser-header { background: #e9ecef; height: 30px; border-bottom: 1px solid #ced4da; display: flex; align-items: center; padding: 0 10px; gap: 5px; }
+    .wf-dot { width: 10px; height: 10px; border-radius: 50%; background: #adb5bd; }
+    .wf-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; position: relative; }
+    
+    .marker { display: inline-flex; justify-content: center; align-items: center; width: 24px; height: 24px; background: #e03131; color: white; border-radius: 50%; font-weight: bold; font-size: 14px; position: absolute; z-index: 10; transform: translate(-50%, -50%); box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    
+    .ui-box { background: #e9ecef; border: 1px solid #ced4da; display: flex; justify-content: center; align-items: center; color: #495057; font-size: 14px; text-align: center; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="storyboard-container">
+    <div class="header">
+        <div class="header-left">
+            <div class="header-row">
+                <div class="header-label">Navigation</div>
+                <div class="header-value">EcoVision > 랭킹</div>
+            </div>
+            <div class="header-row">
+                <div class="header-label">Title</div>
+                <div class="header-value" style="font-weight:bold; font-size: 18px;">화면 10: 탄소 절감 랭킹보드</div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-row">
+                <div class="header-label">Page Code</div>
+                <div class="header-value">EV-10</div>
+            </div>
+            <div class="header-row">
+                <div class="header-label">Subject</div>
+                <div class="header-value">EcoVision 기획 SB</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="wireframe-area">
+            <div class="wf-window">
+                <div class="wf-browser-header">
+                    <div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div>
+                </div>
+                
+            <div class="wf-body" style="background:#f8f9fa; position: relative; padding-bottom: 80px;">
+                <h2 style="text-align: center; margin: 10px 0 30px 0; font-size: 28px;">🏆 명예의 전당</h2>
+                
+                <div style="display: flex; justify-content: center; margin-bottom: 50px;">
+                    <span class="marker" style="top: 80px; left: 350px;">1</span>
+                    <div style="display: flex; background:#e9ecef; border-radius: 25px; padding: 5px;">
+                        <div class="ui-box" style="width: 120px; height: 40px; background:#fff; border-radius: 20px; font-weight:bold; border:none; box-shadow:0 2px 4px rgba(0,0,0,0.1); font-size: 15px;">👤 개인 랭킹</div>
+                        <div class="ui-box" style="width: 120px; height: 40px; background:transparent; border:none; color: #888; font-size: 15px; cursor: pointer;">🗺️ 지역 랭킹</div>
+                    </div>
+                </div>
+                
+                <span class="marker" style="top: 200px; left: 100px;">2</span>
+                <!-- Podium -->
+                <div style="display: flex; justify-content: center; align-items: flex-end; gap: 30px; height: 180px; margin-bottom: 50px;">
+                    <!-- 2nd -->
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div style="font-weight:bold; margin-bottom:5px; color:#495057;">User2</div>
+                        <div class="ui-box" style="width: 60px; height: 60px; border-radius: 50%; margin-bottom:15px; background: #fff;">👤</div>
+                        <div class="ui-box" style="width: 110px; height: 80px; background:#ced4da; color:white; font-size:32px; font-weight:bold; border:none; border-radius: 8px 8px 0 0;">2</div>
+                    </div>
+                    <!-- 1st -->
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div style="font-size:36px; margin-bottom:0; line-height:1;">👑</div>
+                        <div style="font-weight:bold; margin-bottom:5px; color:#333;">User1</div>
+                        <div class="ui-box" style="width: 70px; height: 70px; border-radius: 50%; border:3px solid #ffd43b; margin-bottom:15px; background: #fff;">👤</div>
+                        <div class="ui-box" style="width: 120px; height: 120px; background:#ffd43b; color:white; font-size:40px; font-weight:bold; border:none; border-radius: 8px 8px 0 0; box-shadow: 0 -5px 15px rgba(255,212,59,0.3);">1</div>
+                    </div>
+                    <!-- 3rd -->
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div style="font-weight:bold; margin-bottom:5px; color:#495057;">User3</div>
+                        <div class="ui-box" style="width: 60px; height: 60px; border-radius: 50%; margin-bottom:15px; background: #fff;">👤</div>
+                        <div class="ui-box" style="width: 110px; height: 60px; background:#f08c00; color:white; font-size:28px; font-weight:bold; border:none; border-radius: 8px 8px 0 0;">3</div>
+                    </div>
+                </div>
+                
+                <span class="marker" style="top: 480px; left: 100px;">3</span>
+                <!-- List -->
+                <div style="display: flex; flex-direction: column; gap: 10px; padding: 0 40px;">
+                    <div class="ui-box" style="height: 60px; background:#fff; justify-content: flex-start; padding: 0 30px; border-radius:8px; border:none; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                        <span style="width: 50px; font-weight:bold; font-size: 18px; color:#888;">4</span>
+                        <div class="ui-box" style="width: 40px; height: 40px; border-radius:50%; margin:0 20px; background: #e9ecef; border:none;">U</div>
+                        <span style="flex:1; text-align:left; font-size: 16px; font-weight:bold;">GreenEarth</span>
+                        <span style="font-weight:bold; font-size: 16px; color: #4dabf7;">8,400 P</span>
+                    </div>
+                    <div class="ui-box" style="height: 60px; background:#fff; justify-content: flex-start; padding: 0 30px; border-radius:8px; border:none; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                        <span style="width: 50px; font-weight:bold; font-size: 18px; color:#888;">5</span>
+                        <div class="ui-box" style="width: 40px; height: 40px; border-radius:50%; margin:0 20px; background: #e9ecef; border:none;">T</div>
+                        <span style="flex:1; text-align:left; font-size: 16px; font-weight:bold;">TreeLover</span>
+                        <span style="font-weight:bold; font-size: 16px; color: #4dabf7;">8,120 P</span>
+                    </div>
+                </div>
+                
+                <span class="marker" style="top: 650px; left: 100px;">4</span>
+                <!-- Floating My Rank -->
+                <div class="ui-box" style="position: absolute; bottom: 0; left: 0; width: 100%; height: 80px; background:rgba(33, 37, 41, 0.95); color:white; justify-content: flex-start; padding: 0 70px; box-sizing: border-box; border-radius: 0 0 4px 4px; border:none; backdrop-filter: blur(5px);">
+                    <span style="width: 50px; font-weight:bold; font-size: 24px; color:#4dabf7;">42</span>
+                    <div class="ui-box" style="width: 40px; height: 40px; border-radius:50%; margin:0 20px; background:#fff; color:#333; border:none;">나</div>
+                    <span style="flex:1; text-align:left; font-size: 16px; font-weight:bold;">EcoUser (나)</span>
+                    <span style="font-weight:bold; font-size: 18px; color: #ffd43b;">1,200 P</span>
+                </div>
+            </div>
+        
+            </div>
+        </div>
+        <div class="description-area">
+            <div class="desc-header">Screen Description</div>
+            <div class="desc-concept">
+                <strong>Concept:</strong><br/>
+                게이미피케이션(Gamification) 요소를 도입하여 사용자와 지역 간의 선의의 경쟁을 유도하는 화면.
+            </div>
+            <table class="desc-table">
+                <tr><th>1</th><td>조회 기준 토글<br/>- '개인별 누적 포인트'와 '지역별 누적 포인트'를 동적으로 스위칭하여 조회</td></tr><tr><th>2</th><td>상위 랭커 포디움(Podium)<br/>- 1~3위를 시각적으로 돋보이게 단상 형태로 상단에 배치하여 명예 보상감 제공</td></tr><tr><th>3</th><td>전체 랭킹 리스트<br/>- 4위 이하의 전체 유저 목록. React Query를 활용해 폴링(Polling) 및 페이징/무한스크롤 처리</td></tr><tr><th>4</th><td>내 순위 플로팅 바<br/>- 화면을 스크롤해도 하단에 고정(Sticky)되어 현재 나의 랭킹 위치와 점수를 지속적으로 확인 가능</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

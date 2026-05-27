@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Storyboard - EV-08</title>
+<style>
+    body { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; margin: 0; padding: 20px; background: #e9ecef; }
+    .storyboard-container { max-width: 1400px; margin: 0 auto; background: #fff; border: 2px solid #212529; display: flex; flex-direction: column; }
+    .header { display: flex; border-bottom: 2px solid #212529; }
+    .header-left { flex: 7; border-right: 2px solid #212529; display: flex; flex-direction: column; }
+    .header-right { flex: 3; display: flex; flex-direction: column; }
+    .header-row { display: flex; border-bottom: 1px solid #dee2e6; flex: 1; }
+    .header-row:last-child { border-bottom: none; }
+    .header-label { width: 120px; background: #f8f9fa; padding: 10px; font-weight: bold; border-right: 1px solid #dee2e6; text-align: center; display: flex; align-items: center; justify-content: center; }
+    .header-value { flex: 1; padding: 10px; display: flex; align-items: center; }
+    
+    .content { display: flex; flex: 1; min-height: 700px; }
+    .wireframe-area { flex: 7; padding: 40px; border-right: 2px solid #212529; position: relative; background: #f1f3f5; display: flex; justify-content: center; align-items: center; }
+    .description-area { flex: 3; display: flex; flex-direction: column; }
+    
+    .desc-header { background: #f8f9fa; padding: 15px; font-weight: bold; text-align: center; border-bottom: 1px solid #dee2e6; }
+    .desc-concept { padding: 20px; border-bottom: 2px solid #212529; background: #e3f2fd; font-size: 14px; line-height: 1.5; }
+    .desc-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0; }
+    .desc-table th, .desc-table td { border-bottom: 1px solid #dee2e6; padding: 15px; text-align: left; vertical-align: top; }
+    .desc-table th { width: 40px; text-align: center; border-right: 1px solid #dee2e6; background: #f8f9fa; font-weight: bold; }
+    
+    .wf-window { background: #fff; border: 2px solid #ced4da; border-radius: 4px; width: 100%; max-width: 800px; height: 100%; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden; display: flex; flex-direction: column; position: relative; }
+    .wf-browser-header { background: #e9ecef; height: 30px; border-bottom: 1px solid #ced4da; display: flex; align-items: center; padding: 0 10px; gap: 5px; }
+    .wf-dot { width: 10px; height: 10px; border-radius: 50%; background: #adb5bd; }
+    .wf-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; position: relative; }
+    
+    .marker { display: inline-flex; justify-content: center; align-items: center; width: 24px; height: 24px; background: #e03131; color: white; border-radius: 50%; font-weight: bold; font-size: 14px; position: absolute; z-index: 10; transform: translate(-50%, -50%); box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    
+    .ui-box { background: #e9ecef; border: 1px solid #ced4da; display: flex; justify-content: center; align-items: center; color: #495057; font-size: 14px; text-align: center; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="storyboard-container">
+    <div class="header">
+        <div class="header-left">
+            <div class="header-row">
+                <div class="header-label">Navigation</div>
+                <div class="header-value">EcoVision > 커뮤니티 > 상세 보기</div>
+            </div>
+            <div class="header-row">
+                <div class="header-label">Title</div>
+                <div class="header-value" style="font-weight:bold; font-size: 18px;">화면 8: 게시글 상세 보기 및 댓글</div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-row">
+                <div class="header-label">Page Code</div>
+                <div class="header-value">EV-08</div>
+            </div>
+            <div class="header-row">
+                <div class="header-label">Subject</div>
+                <div class="header-value">EcoVision 기획 SB</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="wireframe-area">
+            <div class="wf-window">
+                <div class="wf-browser-header">
+                    <div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div>
+                </div>
+                
+            <div class="wf-body" style="background: #fff; padding: 40px;">
+                <div style="position: relative; padding: 10px; margin-left: -10px;">
+                    <span class="marker" style="top: 12px; left: 12px;">1</span>
+                    <h1 style="margin: 0 0 15px 0; font-size: 28px; padding-left: 20px;">[데이터 분석] 서울시 강남구 전력 사용량 분석 결과 공유합니다</h1>
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #dee2e6; padding-bottom: 20px; margin-bottom: 30px; padding-left: 20px;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div class="ui-box" style="width: 40px; height: 40px; border-radius: 50%; background: #e9ecef;">👤</div>
+                            <div>
+                                <div style="font-weight: bold; font-size: 14px;">EcoUser</div>
+                                <div style="color: #888; font-size: 12px;">2023.10.25 14:30</div>
+                            </div>
+                        </div>
+                        <div style="color: #888; font-size: 14px;">조회 241 · 댓글 12</div>
+                    </div>
+                </div>
+                
+                <div style="font-size: 16px; line-height: 1.8; color: #333; min-height: 200px;">
+                    안녕하세요, 이번 달 전력 사용량 데이터를 공유합니다.<br/>
+                    <div class="ui-box" style="width: 100%; height: 250px; background: #f8f9fa; border: 1px solid #ced4da; border-radius: 8px; margin: 30px 0; position: relative;">
+                        <span class="marker" style="top: 12px; left: 12px;">2</span>
+                        [인터랙티브 Recharts 렌더링 영역 - 줌/툴팁 활성화]
+                    </div>
+                    차트를 보시면 알겠지만 작년 대비 눈에 띄게 증가했습니다. 절전이 시급합니다!
+                </div>
+                
+                <div style="display:flex; justify-content:center; gap: 15px; margin: 40px 0 30px 0;">
+                    <div class="ui-box" style="width: 100px; height: 45px; border-radius: 25px; border: 1px solid #ced4da; background:#fff; font-weight:bold; cursor:pointer;">❤️ 15</div>
+                    <div class="ui-box" style="width: 100px; height: 45px; border-radius: 25px; border: 1px solid #ced4da; background:#fff; font-weight:bold; cursor:pointer;">🔗 공유</div>
+                </div>
+                
+                <div style="border-top: 2px solid #212529; padding-top: 30px;">
+                    <h3 style="margin-top: 0;">댓글 12</h3>
+                    
+                    <div style="display: flex; gap: 15px; margin-bottom: 40px; align-items: flex-start;">
+                        <div class="ui-box" style="width: 40px; height: 40px; border-radius: 50%; background: #e9ecef; position: relative;">
+                            <span class="marker" style="top: 12px; left: 12px;">3</span>
+                            나
+                        </div>
+                        <div style="flex: 1; border: 1px solid #ced4da; border-radius: 8px; overflow: hidden;">
+                            <textarea style="width: 100%; height: 80px; border: none; padding: 15px; box-sizing: border-box; resize: none; font-family: inherit;" placeholder="타인을 존중하는 댓글을 남겨주세요."></textarea>
+                            <div style="background: #f8f9fa; padding: 10px 15px; display: flex; justify-content: flex-end; border-top: 1px solid #ced4da;">
+                                <div class="ui-box" style="width: 80px; height: 35px; background:#4dabf7; color:white; border:none; font-weight:bold; border-radius: 4px;">등록</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <!-- Comment Item -->
+                        <div style="display:flex; gap: 15px; align-items:flex-start;">
+                            <div class="ui-box" style="width: 40px; height: 40px; border-radius: 50%; position: relative;">
+                                <span class="marker" style="top: 12px; left: 12px;">4</span>
+                                G
+                            </div>
+                            <div style="flex:1;">
+                                <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 5px;">
+                                    <span style="font-weight:bold; font-size:14px;">GreenMe</span>
+                                    <span style="color:#888; font-size:12px;">1분 전</span>
+                                </div>
+                                <div style="font-size: 15px; color: #333; line-height: 1.5;">좋은 분석 감사합니다! 참고해서 이번 달 절전 목표를 세워야겠어요.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            </div>
+        </div>
+        <div class="description-area">
+            <div class="desc-header">Screen Description</div>
+            <div class="desc-concept">
+                <strong>Concept:</strong><br/>
+                발행된 게시글을 열람하고 React Query를 활용하여 실시간으로 댓글을 소통하는 화면.
+            </div>
+            <table class="desc-table">
+                <tr><th>1</th><td>게시글 헤더 & 본문<br/>- 작성자 정보, 작성일시 등 기본 정보 표시. 본문은 정제된 HTML 형태로 렌더링</td></tr><tr><th>2</th><td>인터랙티브 임베디드 차트<br/>- 단순 이미지가 아닌, 툴팁 확인 및 특정 기간 줌(Zoom)이 가능한 Recharts 컴포넌트 실제 동작</td></tr><tr><th>3</th><td>댓글 입력창<br/>- 댓글 등록 시 React Query의 낙관적 업데이트(Optimistic Update)를 적용해 서버 대기시간 없이 내 댓글이 즉시 UI에 렌더링됨</td></tr><tr><th>4</th><td>댓글 리스트<br/>- Spring Data JPA의 연관관계(Post 1:N Comment)를 통해 불러온 댓글 목록을 최신순 렌더링</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

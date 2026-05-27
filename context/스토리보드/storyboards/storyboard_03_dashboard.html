@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Storyboard - EV-03</title>
+<style>
+    body { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; margin: 0; padding: 20px; background: #e9ecef; }
+    .storyboard-container { max-width: 1400px; margin: 0 auto; background: #fff; border: 2px solid #212529; display: flex; flex-direction: column; }
+    .header { display: flex; border-bottom: 2px solid #212529; }
+    .header-left { flex: 7; border-right: 2px solid #212529; display: flex; flex-direction: column; }
+    .header-right { flex: 3; display: flex; flex-direction: column; }
+    .header-row { display: flex; border-bottom: 1px solid #dee2e6; flex: 1; }
+    .header-row:last-child { border-bottom: none; }
+    .header-label { width: 120px; background: #f8f9fa; padding: 10px; font-weight: bold; border-right: 1px solid #dee2e6; text-align: center; display: flex; align-items: center; justify-content: center; }
+    .header-value { flex: 1; padding: 10px; display: flex; align-items: center; }
+    
+    .content { display: flex; flex: 1; min-height: 700px; }
+    .wireframe-area { flex: 7; padding: 40px; border-right: 2px solid #212529; position: relative; background: #f1f3f5; display: flex; justify-content: center; align-items: center; }
+    .description-area { flex: 3; display: flex; flex-direction: column; }
+    
+    .desc-header { background: #f8f9fa; padding: 15px; font-weight: bold; text-align: center; border-bottom: 1px solid #dee2e6; }
+    .desc-concept { padding: 20px; border-bottom: 2px solid #212529; background: #e3f2fd; font-size: 14px; line-height: 1.5; }
+    .desc-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0; }
+    .desc-table th, .desc-table td { border-bottom: 1px solid #dee2e6; padding: 15px; text-align: left; vertical-align: top; }
+    .desc-table th { width: 40px; text-align: center; border-right: 1px solid #dee2e6; background: #f8f9fa; font-weight: bold; }
+    
+    .wf-window { background: #fff; border: 2px solid #ced4da; border-radius: 4px; width: 100%; max-width: 800px; height: 100%; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden; display: flex; flex-direction: column; position: relative; }
+    .wf-browser-header { background: #e9ecef; height: 30px; border-bottom: 1px solid #ced4da; display: flex; align-items: center; padding: 0 10px; gap: 5px; }
+    .wf-dot { width: 10px; height: 10px; border-radius: 50%; background: #adb5bd; }
+    .wf-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; position: relative; }
+    
+    .marker { display: inline-flex; justify-content: center; align-items: center; width: 24px; height: 24px; background: #e03131; color: white; border-radius: 50%; font-weight: bold; font-size: 14px; position: absolute; z-index: 10; transform: translate(-50%, -50%); box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    
+    .ui-box { background: #e9ecef; border: 1px solid #ced4da; display: flex; justify-content: center; align-items: center; color: #495057; font-size: 14px; text-align: center; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="storyboard-container">
+    <div class="header">
+        <div class="header-left">
+            <div class="header-row">
+                <div class="header-label">Navigation</div>
+                <div class="header-value">EcoVision > 대시보드</div>
+            </div>
+            <div class="header-row">
+                <div class="header-label">Title</div>
+                <div class="header-value" style="font-weight:bold; font-size: 18px;">화면 3: 데이터 대시보드</div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-row">
+                <div class="header-label">Page Code</div>
+                <div class="header-value">EV-03</div>
+            </div>
+            <div class="header-row">
+                <div class="header-label">Subject</div>
+                <div class="header-value">EcoVision 기획 SB</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="wireframe-area">
+            <div class="wf-window">
+                <div class="wf-browser-header">
+                    <div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div>
+                </div>
+                
+            <div class="wf-body">
+                <span class="marker" style="top: 30px; left: 10px;">1</span>
+                <div class="ui-box" style="width: 100%; height: 70px; justify-content: flex-start; padding: 0 20px; gap: 15px; background: #fff;">
+                    <div class="ui-box" style="width: 150px; height: 40px; background:#fff; display: flex; justify-content: space-between; padding: 0 15px;">서울특별시 <span>▼</span></div>
+                    <div class="ui-box" style="width: 150px; height: 40px; background:#fff; display: flex; justify-content: space-between; padding: 0 15px;">강남구 <span>▼</span></div>
+                    <div class="ui-box" style="width: 220px; height: 40px; background:#fff; display: flex; justify-content: space-between; padding: 0 15px;">2023.01 ~ 2023.12 <span>📅</span></div>
+                    <div style="flex:1;"></div>
+                    <div class="ui-box" style="width: 180px; height: 40px; background:#e9ecef; border-radius: 20px; border:none; padding: 3px;">
+                        <div class="ui-box" style="width: 50%; height: 100%; background:#fff; border-radius: 17px; border:none; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">전력량</div>
+                        <div style="width: 50%; text-align:center; color:#888;">온실가스</div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; flex: 1; gap: 20px; margin-top: 10px;">
+                    <span class="marker" style="top: 200px; left: 10px;">2</span>
+                    <div class="ui-box" style="flex: 7; height: 100%; background: #fff; flex-direction: column; align-items: flex-start; padding: 30px; position: relative;">
+                        <h3 style="margin-top: 0;">2023년 강남구 월별 전력 사용량 추이</h3>
+                        <div style="width: 100%; flex: 1; border-bottom: 2px solid #ced4da; border-left: 2px solid #ced4da; position: relative; margin-top: 20px;">
+                            <!-- Mock Recharts -->
+                            <svg width="100%" height="100%">
+                                <!-- Y Axis -->
+                                <text x="10" y="20" fill="#adb5bd" font-size="12">15M</text>
+                                <text x="10" y="100" fill="#adb5bd" font-size="12">10M</text>
+                                <text x="10" y="180" fill="#adb5bd" font-size="12">5M</text>
+                                <!-- Grid -->
+                                <line x1="40" y1="20" x2="100%" y2="20" stroke="#f1f3f5" stroke-dasharray="5,5" />
+                                <line x1="40" y1="100" x2="100%" y2="100" stroke="#f1f3f5" stroke-dasharray="5,5" />
+                                <line x1="40" y1="180" x2="100%" y2="180" stroke="#f1f3f5" stroke-dasharray="5,5" />
+                                <!-- Line -->
+                                <polyline points="40,250 150,150 250,180 400,80 550,40" style="fill:none;stroke:#4dabf7;stroke-width:4" />
+                                <circle cx="400" cy="80" r="6" fill="#fff" stroke="#4dabf7" stroke-width="3" />
+                                <!-- Tooltip Mock -->
+                                <rect x="350" y="20" width="100" height="40" rx="4" fill="#333" />
+                                <text x="400" y="45" fill="#fff" font-size="12" text-anchor="middle">8월: 12.3M kWh</text>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div style="flex: 3; display: flex; flex-direction: column; gap: 15px;">
+                        <span class="marker" style="top: 120px; left: 580px;">3</span>
+                        <div class="ui-box" style="width: 100%; height: 120px; background: #fff; flex-direction: column; align-items: flex-start; padding: 20px; box-sizing: border-box;">
+                            <div style="font-size:13px; color:#888;">전년 대비 전력 증감률</div>
+                            <div style="font-size:32px; color:#e03131; font-weight:bold; margin-top: 10px;">+ 5.2% ▲</div>
+                            <div style="font-size:11px; color:#888; margin-top: 5px;">여름철 냉방 수요 급증 원인</div>
+                        </div>
+                        <div class="ui-box" style="width: 100%; height: 120px; background: #fff; flex-direction: column; align-items: flex-start; padding: 20px; box-sizing: border-box;">
+                            <div style="font-size:13px; color:#888;">예상 탄소 배출량</div>
+                            <div style="font-size:32px; color:#333; font-weight:bold; margin-top: 10px;">4,210 tCO2</div>
+                        </div>
+                        <div style="flex:1;"></div>
+                        <div class="ui-box" style="width: 100%; height: 50px; background: #fff; cursor:pointer; font-weight: bold; border-color: #4dabf7; color: #4dabf7;">🔗 현재 차트 공유하기</div>
+                    </div>
+                </div>
+            </div>
+        
+            </div>
+        </div>
+        <div class="description-area">
+            <div class="desc-header">Screen Description</div>
+            <div class="desc-concept">
+                <strong>Concept:</strong><br/>
+                공공데이터 API를 활용하여 전력 사용량 및 온실가스 배출량을 시각적으로 분석하는 화면.
+            </div>
+            <table class="desc-table">
+                <tr><th>1</th><td>상단 필터바<br/>- 지역, 기간, 데이터 유형 선택 (해당 조건이 API 파라미터 및 임베드 URL State로 매핑됨)</td></tr><tr><th>2</th><td>메인 데이터 뷰어<br/>- 선택된 데이터에 따라 Recharts 라인/바 차트 렌더링. 마우스 호버 시 상세 툴팁 노출</td></tr><tr><th>3</th><td>요약 수치 및 공유 버튼<br/>- 주요 인사이트를 요약한 카드 컴포넌트 및 [차트 공유하기] 버튼을 통한 모달 호출</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

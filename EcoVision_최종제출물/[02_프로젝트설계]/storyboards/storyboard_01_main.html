@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Storyboard - EV-01</title>
+<style>
+    body { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; margin: 0; padding: 20px; background: #e9ecef; }
+    .storyboard-container { max-width: 1400px; margin: 0 auto; background: #fff; border: 2px solid #212529; display: flex; flex-direction: column; }
+    .header { display: flex; border-bottom: 2px solid #212529; }
+    .header-left { flex: 7; border-right: 2px solid #212529; display: flex; flex-direction: column; }
+    .header-right { flex: 3; display: flex; flex-direction: column; }
+    .header-row { display: flex; border-bottom: 1px solid #dee2e6; flex: 1; }
+    .header-row:last-child { border-bottom: none; }
+    .header-label { width: 120px; background: #f8f9fa; padding: 10px; font-weight: bold; border-right: 1px solid #dee2e6; text-align: center; display: flex; align-items: center; justify-content: center; }
+    .header-value { flex: 1; padding: 10px; display: flex; align-items: center; }
+    
+    .content { display: flex; flex: 1; min-height: 700px; }
+    .wireframe-area { flex: 7; padding: 40px; border-right: 2px solid #212529; position: relative; background: #f1f3f5; display: flex; justify-content: center; align-items: center; }
+    .description-area { flex: 3; display: flex; flex-direction: column; }
+    
+    .desc-header { background: #f8f9fa; padding: 15px; font-weight: bold; text-align: center; border-bottom: 1px solid #dee2e6; }
+    .desc-concept { padding: 20px; border-bottom: 2px solid #212529; background: #e3f2fd; font-size: 14px; line-height: 1.5; }
+    .desc-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0; }
+    .desc-table th, .desc-table td { border-bottom: 1px solid #dee2e6; padding: 15px; text-align: left; vertical-align: top; }
+    .desc-table th { width: 40px; text-align: center; border-right: 1px solid #dee2e6; background: #f8f9fa; font-weight: bold; }
+    
+    .wf-window { background: #fff; border: 2px solid #ced4da; border-radius: 4px; width: 100%; max-width: 800px; height: 100%; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden; display: flex; flex-direction: column; position: relative; }
+    .wf-browser-header { background: #e9ecef; height: 30px; border-bottom: 1px solid #ced4da; display: flex; align-items: center; padding: 0 10px; gap: 5px; }
+    .wf-dot { width: 10px; height: 10px; border-radius: 50%; background: #adb5bd; }
+    .wf-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; position: relative; }
+    
+    .marker { display: inline-flex; justify-content: center; align-items: center; width: 24px; height: 24px; background: #e03131; color: white; border-radius: 50%; font-weight: bold; font-size: 14px; position: absolute; z-index: 10; transform: translate(-50%, -50%); box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    
+    .ui-box { background: #e9ecef; border: 1px solid #ced4da; display: flex; justify-content: center; align-items: center; color: #495057; font-size: 14px; text-align: center; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="storyboard-container">
+    <div class="header">
+        <div class="header-left">
+            <div class="header-row">
+                <div class="header-label">Navigation</div>
+                <div class="header-value">EcoVision > 메인</div>
+            </div>
+            <div class="header-row">
+                <div class="header-label">Title</div>
+                <div class="header-value" style="font-weight:bold; font-size: 18px;">화면 1: 메인 랜딩 페이지</div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-row">
+                <div class="header-label">Page Code</div>
+                <div class="header-value">EV-01</div>
+            </div>
+            <div class="header-row">
+                <div class="header-label">Subject</div>
+                <div class="header-value">EcoVision 기획 SB</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="wireframe-area">
+            <div class="wf-window">
+                <div class="wf-browser-header">
+                    <div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div>
+                </div>
+                
+            <div class="wf-body">
+                <span class="marker" style="top: 50px; left: 10px;">1</span>
+                <div style="display: flex; justify-content: space-between; height: 40px; margin-bottom: 20px; border-bottom: 2px solid #ccc; padding-bottom:10px;">
+                    <div class="ui-box" style="width: 120px; font-weight: bold;">EcoVision</div>
+                    <div style="display: flex; gap: 10px;">
+                        <div class="ui-box" style="width: 80px; border:none; background:transparent;">대시보드</div>
+                        <div class="ui-box" style="width: 80px; border:none; background:transparent;">커뮤니티</div>
+                        <div class="ui-box" style="width: 80px; border:none; background:transparent;">랭킹</div>
+                        <div class="ui-box" style="width: 80px; border-radius: 20px; border: 1px solid #333; background: #fff;">로그인</div>
+                    </div>
+                </div>
+                <span class="marker" style="top: 200px; left: 10px;">2</span>
+                <div class="ui-box" style="height: 400px; flex-direction: column; gap: 20px; background: #f8f9fa;">
+                    <h2 style="font-size: 28px; margin: 0;">데이터로 그리는 탄소중립의 미래</h2>
+                    <p style="color: #666; margin: 0;">당신의 작은 관심이 큰 변화를 만듭니다.</p>
+                    <div class="ui-box" style="width: 300px; height: 150px; background: #e3fafc; border: 2px dashed #0b7285;">3D 애니메이션 / 데이터 시각화 그래픽</div>
+                    <span class="marker" style="top: 320px; left: 250px;">3</span>
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <div class="ui-box" style="width: 200px; height: 50px; background: #4dabf7; color: white; font-weight: bold; border-radius: 25px;">내 지역 전력량 확인하기</div>
+                        <div class="ui-box" style="width: 180px; height: 50px; background: #fff; font-weight: bold; border-radius: 25px;">커뮤니티 참여하기</div>
+                    </div>
+                </div>
+            </div>
+        
+            </div>
+        </div>
+        <div class="description-area">
+            <div class="desc-header">Screen Description</div>
+            <div class="desc-concept">
+                <strong>Concept:</strong><br/>
+                서비스의 핵심 가치를 전달하고, 사용자를 대시보드와 커뮤니티로 자연스럽게 유도하는 첫인상 화면.
+            </div>
+            <table class="desc-table">
+                <tr><th>1</th><td>GNB (Global Navigation Bar)<br/>- 로고, 주요 메뉴(대시보드, 커뮤니티, 랭킹) 및 로그인 버튼 배치</td></tr><tr><th>2</th><td>Hero Section<br/>- 시선을 사로잡는 타이틀과 3D 지구본/차트 애니메이션 배치</td></tr><tr><th>3</th><td>CTA 버튼<br/>- 서비스의 주요 기능으로 바로 진입할 수 있는 Call to Action 버튼</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

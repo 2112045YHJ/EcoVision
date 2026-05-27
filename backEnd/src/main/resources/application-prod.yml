@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    primary:
+      jdbc-url: ${DB_MYSQL_URL}
+      username: ${DB_MYSQL_USER}
+      password: ${DB_MYSQL_PASSWORD}
+    secondary:
+      jdbc-url: ${DB_ORACLE_URL}
+      username: ${DB_ORACLE_USER}
+      password: ${DB_ORACLE_PASSWORD}
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: 6379
+
+jwt:
+  secret: ${JWT_SECRET_KEY}

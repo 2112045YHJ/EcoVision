@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Storyboard - EV-04</title>
+<style>
+    body { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; margin: 0; padding: 20px; background: #e9ecef; }
+    .storyboard-container { max-width: 1400px; margin: 0 auto; background: #fff; border: 2px solid #212529; display: flex; flex-direction: column; }
+    .header { display: flex; border-bottom: 2px solid #212529; }
+    .header-left { flex: 7; border-right: 2px solid #212529; display: flex; flex-direction: column; }
+    .header-right { flex: 3; display: flex; flex-direction: column; }
+    .header-row { display: flex; border-bottom: 1px solid #dee2e6; flex: 1; }
+    .header-row:last-child { border-bottom: none; }
+    .header-label { width: 120px; background: #f8f9fa; padding: 10px; font-weight: bold; border-right: 1px solid #dee2e6; text-align: center; display: flex; align-items: center; justify-content: center; }
+    .header-value { flex: 1; padding: 10px; display: flex; align-items: center; }
+    
+    .content { display: flex; flex: 1; min-height: 700px; }
+    .wireframe-area { flex: 7; padding: 40px; border-right: 2px solid #212529; position: relative; background: #f1f3f5; display: flex; justify-content: center; align-items: center; }
+    .description-area { flex: 3; display: flex; flex-direction: column; }
+    
+    .desc-header { background: #f8f9fa; padding: 15px; font-weight: bold; text-align: center; border-bottom: 1px solid #dee2e6; }
+    .desc-concept { padding: 20px; border-bottom: 2px solid #212529; background: #e3f2fd; font-size: 14px; line-height: 1.5; }
+    .desc-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0; }
+    .desc-table th, .desc-table td { border-bottom: 1px solid #dee2e6; padding: 15px; text-align: left; vertical-align: top; }
+    .desc-table th { width: 40px; text-align: center; border-right: 1px solid #dee2e6; background: #f8f9fa; font-weight: bold; }
+    
+    .wf-window { background: #fff; border: 2px solid #ced4da; border-radius: 4px; width: 100%; max-width: 800px; height: 100%; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden; display: flex; flex-direction: column; position: relative; }
+    .wf-browser-header { background: #e9ecef; height: 30px; border-bottom: 1px solid #ced4da; display: flex; align-items: center; padding: 0 10px; gap: 5px; }
+    .wf-dot { width: 10px; height: 10px; border-radius: 50%; background: #adb5bd; }
+    .wf-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; position: relative; }
+    
+    .marker { display: inline-flex; justify-content: center; align-items: center; width: 24px; height: 24px; background: #e03131; color: white; border-radius: 50%; font-weight: bold; font-size: 14px; position: absolute; z-index: 10; transform: translate(-50%, -50%); box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    
+    .ui-box { background: #e9ecef; border: 1px solid #ced4da; display: flex; justify-content: center; align-items: center; color: #495057; font-size: 14px; text-align: center; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="storyboard-container">
+    <div class="header">
+        <div class="header-left">
+            <div class="header-row">
+                <div class="header-label">Navigation</div>
+                <div class="header-value">EcoVision > 대시보드 > 공유 모달</div>
+            </div>
+            <div class="header-row">
+                <div class="header-label">Title</div>
+                <div class="header-value" style="font-weight:bold; font-size: 18px;">화면 4: 차트 임베드 공유 모달</div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-row">
+                <div class="header-label">Page Code</div>
+                <div class="header-value">EV-04</div>
+            </div>
+            <div class="header-row">
+                <div class="header-label">Subject</div>
+                <div class="header-value">EcoVision 기획 SB</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="wireframe-area">
+            <div class="wf-window">
+                <div class="wf-browser-header">
+                    <div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div>
+                </div>
+                
+            <div class="wf-body" style="background: rgba(0,0,0,0.6); justify-content: center; align-items: center; position: absolute; top:0; left:0; width:100%; height:100%; z-index: 100; padding:0; margin:0;">
+                <div class="ui-box" style="width: 550px; height: 420px; background: #fff; flex-direction: column; padding: 30px; position: relative; border:none; box-shadow: 0 20px 25px rgba(0,0,0,0.15); border-radius: 8px;">
+                    <div style="position: absolute; top: 20px; right: 25px; cursor:pointer; font-size: 20px; color: #888;">✕</div>
+                    <h3 style="margin: 0 0 25px 0; align-self: flex-start;">차트 공유하기</h3>
+                    
+                    <span class="marker" style="top: 120px; left: 130px;">1</span>
+                    <div class="ui-box" style="width: 100%; height: 180px; background: #f8f9fa; margin-bottom: 25px; flex-direction: column; border: 1px solid #dee2e6;">
+                        <div style="font-size: 12px; color: #888; margin-bottom: 10px;">프리뷰: 2023년 강남구 월별 전력 사용량</div>
+                        <svg width="60%" height="60%">
+                            <polyline points="0,80 50,40 100,50 150,20 200,10" style="fill:none;stroke:#4dabf7;stroke-width:3" />
+                        </svg>
+                    </div>
+                    
+                    <div style="align-self: flex-start; font-size: 13px; font-weight: bold; margin-bottom: 10px;">임베드 URL (게시글 본문에 붙여넣으세요)</div>
+                    <div style="display: flex; width: 100%; gap: 10px;">
+                        <span class="marker" style="top: 330px; left: 130px;">2</span>
+                        <div class="ui-box" style="flex: 1; height: 45px; background: #f1f3f5; justify-content: flex-start; padding: 0 15px; font-size: 13px; color: #495057; overflow: hidden; border: 1px solid #ced4da; text-align: left;">
+                            https://ecovision.com/embed/chart?region=seoul&gu=gangnam&type=power&year=2023
+                        </div>
+                        <span class="marker" style="top: 330px; left: 500px;">3</span>
+                        <div class="ui-box" style="width: 90px; height: 45px; background: #4dabf7; color: white; font-weight: bold; cursor: pointer; border:none;">복사</div>
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-size: 12px; color: #4b89dc; display: flex; align-items: center; gap: 5px;">
+                        <span style="display:inline-block; width:16px; height:16px; background:#4b89dc; color:#fff; border-radius:50%; text-align:center; line-height:16px;">✓</span> 클립보드에 복사되었습니다!
+                    </div>
+                </div>
+            </div>
+        
+            </div>
+        </div>
+        <div class="description-area">
+            <div class="desc-header">Screen Description</div>
+            <div class="desc-concept">
+                <strong>Concept:</strong><br/>
+                특정 필터 조건의 차트를 다른 곳에 공유하기 위해 고유 URL을 클립보드에 복사하는 기능.
+            </div>
+            <table class="desc-table">
+                <tr><th>1</th><td>차트 썸네일 프리뷰<br/>- 공유될 차트의 현재 상태를 시각적으로 미리 확인하여 사용자의 확신을 부여</td></tr><tr><th>2</th><td>고유 URL 표시창<br/>- 현재 필터 상태(지역, 종류 등)가 Query Parameter 등으로 인코딩된 읽기 전용 URL 제공</td></tr><tr><th>3</th><td>클립보드 복사 버튼<br/>- 클릭 시 `react-copy-to-clipboard` 라이브러리를 통해 URL 복사 및 하단 성공 피드백(Toast) 제공</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

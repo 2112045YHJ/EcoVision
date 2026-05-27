@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Storyboard - EV-09</title>
+<style>
+    body { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; margin: 0; padding: 20px; background: #e9ecef; }
+    .storyboard-container { max-width: 1400px; margin: 0 auto; background: #fff; border: 2px solid #212529; display: flex; flex-direction: column; }
+    .header { display: flex; border-bottom: 2px solid #212529; }
+    .header-left { flex: 7; border-right: 2px solid #212529; display: flex; flex-direction: column; }
+    .header-right { flex: 3; display: flex; flex-direction: column; }
+    .header-row { display: flex; border-bottom: 1px solid #dee2e6; flex: 1; }
+    .header-row:last-child { border-bottom: none; }
+    .header-label { width: 120px; background: #f8f9fa; padding: 10px; font-weight: bold; border-right: 1px solid #dee2e6; text-align: center; display: flex; align-items: center; justify-content: center; }
+    .header-value { flex: 1; padding: 10px; display: flex; align-items: center; }
+    
+    .content { display: flex; flex: 1; min-height: 700px; }
+    .wireframe-area { flex: 7; padding: 40px; border-right: 2px solid #212529; position: relative; background: #f1f3f5; display: flex; justify-content: center; align-items: center; }
+    .description-area { flex: 3; display: flex; flex-direction: column; }
+    
+    .desc-header { background: #f8f9fa; padding: 15px; font-weight: bold; text-align: center; border-bottom: 1px solid #dee2e6; }
+    .desc-concept { padding: 20px; border-bottom: 2px solid #212529; background: #e3f2fd; font-size: 14px; line-height: 1.5; }
+    .desc-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0; }
+    .desc-table th, .desc-table td { border-bottom: 1px solid #dee2e6; padding: 15px; text-align: left; vertical-align: top; }
+    .desc-table th { width: 40px; text-align: center; border-right: 1px solid #dee2e6; background: #f8f9fa; font-weight: bold; }
+    
+    .wf-window { background: #fff; border: 2px solid #ced4da; border-radius: 4px; width: 100%; max-width: 800px; height: 100%; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden; display: flex; flex-direction: column; position: relative; }
+    .wf-browser-header { background: #e9ecef; height: 30px; border-bottom: 1px solid #ced4da; display: flex; align-items: center; padding: 0 10px; gap: 5px; }
+    .wf-dot { width: 10px; height: 10px; border-radius: 50%; background: #adb5bd; }
+    .wf-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; position: relative; }
+    
+    .marker { display: inline-flex; justify-content: center; align-items: center; width: 24px; height: 24px; background: #e03131; color: white; border-radius: 50%; font-weight: bold; font-size: 14px; position: absolute; z-index: 10; transform: translate(-50%, -50%); box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    
+    .ui-box { background: #e9ecef; border: 1px solid #ced4da; display: flex; justify-content: center; align-items: center; color: #495057; font-size: 14px; text-align: center; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="storyboard-container">
+    <div class="header">
+        <div class="header-left">
+            <div class="header-row">
+                <div class="header-label">Navigation</div>
+                <div class="header-value">EcoVision > 마이페이지</div>
+            </div>
+            <div class="header-row">
+                <div class="header-label">Title</div>
+                <div class="header-value" style="font-weight:bold; font-size: 18px;">화면 9: 마이페이지</div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-row">
+                <div class="header-label">Page Code</div>
+                <div class="header-value">EV-09</div>
+            </div>
+            <div class="header-row">
+                <div class="header-label">Subject</div>
+                <div class="header-value">EcoVision 기획 SB</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="wireframe-area">
+            <div class="wf-window">
+                <div class="wf-browser-header">
+                    <div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div>
+                </div>
+                
+            <div class="wf-body" style="flex-direction: row; gap: 30px; align-items: flex-start;">
+                <span class="marker" style="top: 50px; left: 10px;">1</span>
+                <!-- Left Profile Card -->
+                <div class="ui-box" style="width: 280px; flex-direction: column; padding: 40px 20px; background:#fff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #dee2e6;">
+                    <div class="ui-box" style="width: 120px; height: 120px; border-radius: 50%; margin-bottom: 20px; font-size: 40px; background:#e9ecef; border:none;">👤</div>
+                    <h2 style="margin: 0 0 5px 0;">EcoUser 님</h2>
+                    <div style="color: #adb5bd; font-size: 14px; margin-bottom: 30px;">user@example.com</div>
+                    
+                    <div style="width: 100%; border-top: 1px solid #f1f3f5; padding-top: 20px; text-align: left; margin-bottom: 30px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span style="color:#888; font-size:14px;">가입일</span>
+                            <span style="font-weight:bold; font-size:14px;">2023.01.15</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color:#888; font-size:14px;">소속 지역</span>
+                            <span style="font-weight:bold; font-size:14px;">서울특별시 강남구</span>
+                        </div>
+                    </div>
+                    <div class="ui-box" style="width: 100%; height: 45px; background:#f8f9fa; font-weight:bold; border-radius: 4px; cursor:pointer;">프로필 관리</div>
+                </div>
+                
+                <!-- Right Content Area -->
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 30px;">
+                    <span class="marker" style="top: 50px; left: 350px;">2</span>
+                    <!-- Stats Dashboard -->
+                    <div style="display: flex; gap: 20px;">
+                        <div class="ui-box" style="flex: 1; height: 130px; background:#e3fafc; border:1px solid #3bc9db; border-radius: 8px; flex-direction: column; padding: 20px; align-items: flex-start; justify-content: center;">
+                            <div style="font-size:14px; color:#0b7285; font-weight:bold; margin-bottom: 10px;">내 누적 탄소 절감량 🌱</div>
+                            <div style="font-size:36px; font-weight:bold; color:#0b7285; display:flex; align-items:baseline; gap:5px;">
+                                <span style="font-family:monospace;">124</span> <span style="font-size: 18px;">kg</span>
+                            </div>
+                        </div>
+                        <div class="ui-box" style="flex: 1; height: 130px; background:#fff; border:1px solid #dee2e6; border-radius: 8px; flex-direction: column; padding: 20px; align-items: flex-start; justify-content: center;">
+                            <div style="font-size:14px; color:#495057; font-weight:bold; margin-bottom: 10px;">활동 포인트 🏆</div>
+                            <div style="font-size:36px; font-weight:bold; color:#333; display:flex; align-items:baseline; gap:5px;">
+                                <span style="font-family:monospace;">1,200</span> <span style="font-size: 18px;">P</span>
+                            </div>
+                        </div>
+                        <div class="ui-box" style="flex: 1; height: 130px; background:#fff; border:1px solid #dee2e6; border-radius: 8px; flex-direction: column; padding: 20px; align-items: flex-start; justify-content: center;">
+                            <div style="font-size:14px; color:#495057; font-weight:bold; margin-bottom: 10px;">커뮤니티 지수 📈</div>
+                            <div style="font-size:36px; font-weight:bold; color:#333;">Lv. 4</div>
+                        </div>
+                    </div>
+                    
+                    <span class="marker" style="top: 250px; left: 350px;">3</span>
+                    <!-- History Tabs & List -->
+                    <div class="ui-box" style="width: 100%; flex: 1; background:#fff; flex-direction: column; justify-content:flex-start; border-radius: 8px; border: 1px solid #dee2e6; overflow:hidden; min-height: 350px;">
+                        <div style="display: flex; width: 100%; background: #f8f9fa; border-bottom: 1px solid #dee2e6;">
+                            <div style="padding: 20px; font-weight:bold; font-size: 15px; border-bottom: 3px solid #4dabf7; background: #fff; cursor:pointer;">작성한 게시글 (5)</div>
+                            <div style="padding: 20px; color:#888; font-size: 15px; cursor:pointer;">작성한 댓글 (12)</div>
+                            <div style="padding: 20px; color:#888; font-size: 15px; cursor:pointer;">스크랩한 차트 (3)</div>
+                        </div>
+                        <div style="width: 100%; padding: 0; display: flex; flex-direction:column;">
+                            <div style="padding: 20px 30px; border-bottom: 1px solid #f1f3f5; text-align:left; display: flex; justify-content:space-between; align-items:center;">
+                                <span style="font-size: 15px; color:#333;">[데이터 분석] 서울시 강남구 전력 사용량 분석 결과 공유합니다</span>
+                                <span style="font-size: 13px; color:#adb5bd;">2023.10.25</span>
+                            </div>
+                            <div style="padding: 20px 30px; border-bottom: 1px solid #f1f3f5; text-align:left; display: flex; justify-content:space-between; align-items:center;">
+                                <span style="font-size: 15px; color:#333;">[절감 팁] 우리 동네 에너지 절약 챌린지 후기</span>
+                                <span style="font-size: 13px; color:#adb5bd;">2023.10.20</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            </div>
+        </div>
+        <div class="description-area">
+            <div class="desc-header">Screen Description</div>
+            <div class="desc-concept">
+                <strong>Concept:</strong><br/>
+                사용자의 활동 내역과 환경 기여도(포인트, 절감량)를 시각화하여 보여주는 프로필 화면.
+            </div>
+            <table class="desc-table">
+                <tr><th>1</th><td>프로필 정보<br/>- JWT/Zustand 연동을 통해 로드된 유저 기본 정보 및 아바타 노출</td></tr><tr><th>2</th><td>활동 요약 대시보드<br/>- 페이지 진입 시 숫자 0에서 목표 수치까지 빠르게 올라가는 카운트업 애니메이션(`react-countup`) 적용하여 성취감 부여</td></tr><tr><th>3</th><td>히스토리 탭 및 리스트<br/>- Spring Data JPA를 통해 유저 식별자 기준으로 집계된 게시글/댓글/스크랩 내역을 탭 형태로 분류하여 조회</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>
